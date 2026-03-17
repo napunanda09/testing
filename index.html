@@ -1,0 +1,567 @@
+<!DOCTYPE html>
+<html lang="bn" data-theme="default">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>মাস্টার টেমপ্লেট - অ্যাডভান্সড বুক মোড</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Bengali:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        /* CSS Variables */
+        :root {
+            --bg-color: #FDFBF7; 
+            --text-color: #2C2C2C;
+            --primary-color: #8B1E0F; 
+            --progress-color: #D4AF37; 
+            --line-color: rgba(101, 67, 33, 0.25); 
+            --wrapper-bg: #fffcf8;
+            --btn-text-color: #606770;
+            --btn-hover-bg: rgba(0,0,0,0.05);
+            --border-color: rgba(0,0,0,0.1);
+            --quote-bg: rgba(212, 175, 55, 0.05);
+            --base-font-size: 1.25rem; 
+        }
+
+        [data-theme="sepia"] {
+            --bg-color: #f4ecd8; --text-color: #433422; --primary-color: #704214; --wrapper-bg: #faefdb;
+            --line-color: rgba(112, 66, 20, 0.15); --btn-text-color: #5a4634; --border-color: rgba(112, 66, 20, 0.2);
+            --quote-bg: rgba(112, 66, 20, 0.05);
+        }
+        [data-theme="dark"] {
+            --bg-color: #121212; --text-color: #E4E6EB; --primary-color: #ff6b6b; --wrapper-bg: #1e1e1e;
+            --line-color: rgba(255, 255, 255, 0.05); --btn-text-color: #B0B3B8; --btn-hover-bg: rgba(255,255,255,0.1); 
+            --border-color: rgba(255,255,255,0.1); --quote-bg: rgba(255,255,255,0.03);
+        }
+        [data-theme="soft-gray"] {
+            --bg-color: #f0f2f5; --text-color: #1c1e21; --primary-color: #1877f2; --wrapper-bg: #ffffff;
+            --line-color: rgba(0, 0, 0, 0.04); --btn-text-color: #606770; --border-color: rgba(0,0,0,0.1);
+            --quote-bg: rgba(24, 119, 242, 0.05);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            background-color: var(--bg-color); color: var(--text-color); font-family: 'Noto Serif Bengali', serif;
+            line-height: 1.9; overflow-x: hidden; transition: background-color 0.4s ease, color 0.4s ease;
+            -webkit-user-select: none; -ms-user-select: none; user-select: none;
+        }
+
+        .progress-container { width: 100%; height: 4px; background: transparent; position: fixed; top: 0; z-index: 100; }
+        .progress-bar { height: 4px; background: var(--progress-color); width: 0%; transition: width 0.1s ease; }
+
+        .bg-graphics {
+            position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; z-index: -1;
+            background: repeating-linear-gradient(45deg, transparent, transparent 20px, var(--line-color) 20px, var(--line-color) 21px),
+                        repeating-linear-gradient(-45deg, transparent, transparent 40px, var(--line-color) 40px, var(--line-color) 41px);
+        }
+
+        /* =========================================
+           SCROLL MODE (Default Layout)
+           ========================================= */
+        .article-wrapper {
+            max-width: 1050px; width: 95%; margin: 20px auto; padding: 30px 50px; 
+            background: var(--wrapper-bg); box-shadow: 0 4px 20px rgba(0,0,0,0.05); 
+            border-radius: 8px; border: 1px solid var(--border-color);
+            transition: all 0.4s ease; display: flex; flex-direction: column;
+        }
+
+        /* Magazine Meta Info */
+        .magazine-meta {
+            text-align: right; font-size: 1.05rem; color: var(--btn-text-color);
+            font-family: 'Noto Serif Bengali', serif; font-style: italic; font-weight: 600;
+            margin-bottom: 10px; border-bottom: 1px dashed var(--border-color); padding-bottom: 5px;
+        }
+
+        .top-note { text-align: center; font-size: 1.1rem; color: #888; margin-bottom: 5px; font-style: italic; }
+        
+        /* Adjusted Title and Author Gaps */
+        h1.title { font-size: 2.6rem; text-align: center; margin-bottom: 5px; color: var(--primary-color); font-weight: 700; position: relative; padding-bottom: 10px; }
+        h1.title::after { content: ''; position: absolute; bottom: 0; left: 50%; transform: translateX(-50%); width: 80px; height: 2px; background-color: var(--primary-color); }
+        .author { text-align: center; font-size: 1.15rem; font-weight: 600; color: var(--btn-text-color); margin-top: 8px; margin-bottom: 20px; font-style: italic; letter-spacing: 1px; }
+
+        .content { transition: font-size 0.3s ease; }
+        .content p, .dialogue-text { font-size: var(--base-font-size); margin-bottom: 20px; text-align: justify; color: inherit; }
+        .dialogue-text { margin-left: 20px; font-style: italic; color: var(--primary-color); }
+        .content > p:first-of-type::first-letter { float: left; font-size: calc(var(--base-font-size) * 3.5); line-height: 0.8; margin-top: 5px; margin-right: 15px; color: var(--primary-color); font-weight: bold; }
+        
+        blockquote { background: var(--quote-bg); border-left: 4px solid var(--primary-color); padding: 15px 20px; margin: 20px 0 25px 0; font-style: italic; border-radius: 4px; }
+        blockquote p { margin-bottom: 0; font-size: var(--base-font-size); }
+
+        /* =========================================
+           READER SETTINGS PANEL
+           ========================================= */
+        .reader-fab-container { position: fixed; bottom: 30px; right: 30px; z-index: 1000; display: flex; flex-direction: column; align-items: flex-end; gap: 15px; transition: all 0.4s ease; }
+        
+        .settings-panel {
+            display: none; background: var(--wrapper-bg); padding: 25px; border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.15); border: 1px solid var(--border-color);
+            flex-direction: column; gap: 25px; animation: fadeIn 0.3s ease; min-width: 280px;
+        }
+        .settings-panel.show { display: flex; }
+
+        .setting-row { display: flex; flex-direction: column; gap: 12px; }
+        .setting-label { font-size: 0.95rem; font-weight: 700; color: var(--btn-text-color); text-transform: uppercase; letter-spacing: 1px; font-family: sans-serif;}
+        
+        .toggle-row { display: flex; justify-content: space-between; align-items: center; }
+        .switch { position: relative; display: inline-block; width: 50px; height: 26px; }
+        .switch input { opacity: 0; width: 0; height: 0; }
+        .slider { position: absolute; cursor: pointer; top: 0; left: 0; right: 0; bottom: 0; background-color: #ccc; transition: .4s; border-radius: 34px; }
+        .slider:before { position: absolute; content: ""; height: 20px; width: 20px; left: 3px; bottom: 3px; background-color: white; transition: .4s; border-radius: 50%; }
+        input:checked + .slider { background-color: var(--primary-color); }
+        input:checked + .slider:before { transform: translateX(24px); }
+
+        .font-controls { display: flex; justify-content: space-between; gap: 10px; }
+        .font-btn { flex: 1; padding: 8px 0; background: transparent; border: 1px solid var(--border-color); color: var(--text-color); border-radius: 6px; cursor: pointer; font-weight: bold; transition: 0.2s; font-size: 1rem; font-family: sans-serif;}
+        .font-btn:hover, .font-btn.active { background: var(--primary-color); color: #fff; border-color: var(--primary-color); }
+        
+        .theme-controls { display: flex; justify-content: space-between; gap: 10px; }
+        .theme-btn { width: 45px; height: 45px; border-radius: 50%; border: 2px solid transparent; cursor: pointer; transition: transform 0.2s; }
+        .theme-btn:hover { transform: scale(1.1); }
+        .theme-btn.active { border-color: var(--primary-color); box-shadow: 0 0 0 2px var(--wrapper-bg), 0 0 0 4px var(--primary-color); }
+        .bg-default { background: #FDFBF7; } .bg-sepia { background: #faefdb; } .bg-dark { background: #121212; border: 1px solid #333; } .bg-gray { background: #f0f2f5; }
+
+        .fab-btn { width: 50px; height: 50px; border-radius: 50%; background: var(--primary-color); color: #fff; border: none; box-shadow: 0 4px 15px rgba(0,0,0,0.3); cursor: pointer; font-size: 1.2rem; display: flex; justify-content: center; align-items: center; transition: all 0.3s ease; }
+        .fab-btn:hover { transform: scale(1.05); }
+
+        /* =========================================
+           BOOK MODE (Perfect Sliding & Swiping)
+           ========================================= */
+        body.book-mode-active { overflow: hidden; }
+        .book-mode-active .progress-container,
+        .book-mode-active .interaction-bar { display: none; }
+
+        .book-mode-active .article-wrapper {
+            max-width: 100vw; width: 100vw; height: 100vh;
+            margin: 0; padding: 60px 40px 30px 40px; 
+            border: none; border-radius: 0;
+            background: var(--wrapper-bg); 
+        }
+        
+        .book-mode-active h1.title { font-size: 2.2rem; margin-bottom: 5px; padding-bottom: 10px; }
+        .book-mode-active .author { margin-bottom: 15px; }
+
+        .book-mode-active .content-viewport {
+            flex-grow: 1; width: 100%; max-width: 1100px; margin: 0 auto;
+            position: relative; overflow: hidden; 
+        }
+
+        .book-mode-active .content {
+            height: 100%;
+            column-width: 100vw; 
+            column-gap: 50px; 
+            column-fill: auto;
+            transition: transform 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94); 
+            will-change: transform;
+        }
+
+        /* Nav Buttons with Low Opacity */
+        .page-nav { display: none; position: fixed; top: 50%; transform: translateY(-50%); width: 55px; height: 55px; background: var(--wrapper-bg); border: 1px solid var(--border-color); border-radius: 50%; font-size: 1.5rem; color: var(--text-color); cursor: pointer; z-index: 100; transition: 0.3s; opacity: 0.15; }
+        .page-nav:hover, .page-nav:active { opacity: 0.9; background: var(--primary-color); color: #fff; border-color: var(--primary-color); box-shadow: 0 4px 15px rgba(0,0,0,0.1); }
+        .book-mode-active .page-nav { display: flex; justify-content: center; align-items: center; }
+        
+        .prev-page { left: 15px; } 
+        .next-page { right: 15px; }
+        
+        /* Top Left Page Indicator in Book Mode */
+        .page-indicator { display: none; position: fixed; top: 15px; left: 15px; font-family: sans-serif; font-size: 1rem; font-weight: 600; color: var(--btn-text-color); z-index: 1000; opacity: 0.8; }
+        .book-mode-active .page-indicator { display: block; }
+
+        /* Top Right Settings in Book Mode */
+        .book-mode-active .reader-fab-container { top: 15px; right: 15px; bottom: auto; }
+        .book-mode-active .settings-panel { position: absolute; top: 60px; right: 0; bottom: auto; }
+
+        /* =========================================
+           INTERACTION BAR (Scroll Mode)
+           ========================================= */
+        .interaction-bar { margin-top: 40px; border-top: 1px solid var(--border-color); border-bottom: 1px solid var(--border-color); padding: 5px 0; display: flex; justify-content: space-around; position: relative; }
+        .action-btn { flex: 1; display: flex; justify-content: center; align-items: center; gap: 8px; background: transparent; border: none; padding: 10px; font-size: 1.1rem; color: var(--btn-text-color); cursor: pointer; border-radius: 5px; font-family: inherit; font-weight: 600; transition: background 0.2s ease; }
+        .action-btn:hover { background: var(--btn-hover-bg); }
+        .action-btn.liked { color: #1877f2; }
+        .action-btn.disliked { color: #e41e3f; }
+        .action-btn i { font-size: 1.3rem; transition: transform 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275); }
+        .action-btn.liked i, .action-btn.disliked i { animation: pop 0.4s ease; font-weight: 900; }
+
+        /* Share Dropdown */
+        .share-wrapper { flex: 1; position: relative; display: flex; justify-content: center; }
+        .share-dropdown { display: none; position: absolute; bottom: 100%; left: 50%; transform: translateX(-50%); background: var(--wrapper-bg); border: 1px solid var(--border-color); box-shadow: 0 5px 15px rgba(0,0,0,0.1); border-radius: 8px; padding: 10px; gap: 10px; margin-bottom: 10px; animation: fadeIn 0.2s ease; z-index: 10; }
+        .share-dropdown.show { display: flex; }
+        .social-btn { width: 40px; height: 40px; border-radius: 50%; display: flex; justify-content: center; align-items: center; color: #fff; text-decoration: none; transition: transform 0.2s; font-size: 1.2rem; }
+        .social-btn:hover { transform: translateY(-3px); }
+        .fb { background: #1877F2; } .tw { background: #1DA1F2; } .wa { background: #25D366; } .cp { background: #606770; }
+
+        @keyframes pop { 0% { transform: scale(1); } 50% { transform: scale(1.3); } 100% { transform: scale(1); } }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+        /* Mobile Responsiveness */
+        @media (max-width: 900px) {
+            .article-wrapper { max-width: 100%; width: 100%; margin: 0 auto; padding: 25px 20px; border: none; }
+            h1.title { font-size: 2.2rem; }
+            .book-mode-active .article-wrapper { padding: 60px 15px 30px 15px; } 
+            .book-mode-active .content { column-gap: 20px; }
+            
+            .prev-page { left: 5px; width: 40px; height: 40px; font-size: 1.2rem; }
+            .next-page { right: 5px; width: 40px; height: 40px; font-size: 1.2rem; }
+            
+            .action-btn span { display: none; }
+            .settings-panel { right: 0; min-width: 250px; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="bg-graphics"></div>
+
+    <div class="progress-container">
+        <div class="progress-bar" id="myBar"></div>
+    </div>
+
+    <button class="page-nav prev-page" onclick="turnPage(-1)"><i class="fas fa-chevron-left"></i></button>
+    <button class="page-nav next-page" onclick="turnPage(1)"><i class="fas fa-chevron-right"></i></button>
+    <div class="page-indicator" id="pageIndicator">পাতা ১ / ১</div>
+
+    <div class="reader-fab-container" id="fabContainer">
+        <div class="settings-panel" id="settingsPanel">
+            
+            <div class="setting-row">
+                <div class="toggle-row">
+                    <span class="setting-label">বইয়ের মতো পড়ুন</span>
+                    <label class="switch">
+                        <input type="checkbox" id="bookModeToggle" onchange="toggleBookMode()">
+                        <span class="slider"></span>
+                    </label>
+                </div>
+            </div>
+
+            <div class="setting-row">
+                <span class="setting-label">ফন্ট সাইজ</span>
+                <div class="font-controls">
+                    <button class="font-btn" onclick="setFontSize('1.1rem', this)">A-</button>
+                    <button class="font-btn active" onclick="setFontSize('1.25rem', this)">A</button>
+                    <button class="font-btn" onclick="setFontSize('1.45rem', this)">A+</button>
+                    <button class="font-btn" onclick="setFontSize('1.65rem', this)">A++</button>
+                </div>
+            </div>
+
+            <div class="setting-row">
+                <span class="setting-label">ব্যাকগ্রাউন্ড থিম</span>
+                <div class="theme-controls">
+                    <button class="theme-btn bg-default active" onclick="setTheme('default', this)"></button>
+                    <button class="theme-btn bg-sepia" onclick="setTheme('sepia', this)"></button>
+                    <button class="theme-btn bg-dark" onclick="setTheme('dark', this)"></button>
+                    <button class="theme-btn bg-gray" onclick="setTheme('soft-gray', this)"></button>
+                </div>
+            </div>
+
+        </div>
+        <button class="fab-btn" onclick="toggleSettingsPanel()" title="Reader Settings">
+            <i class="fas fa-font"></i>
+        </button>
+    </div>
+
+    <div class="article-wrapper">
+        
+        <div class="magazine-meta">বর্ষ ১ | সংখ্যা ৪ | শারদীয় ১৪৩০ (ডেমো)</div>
+        
+        <div class="top-note">গল্প</div>
+        <h1 class="title" id="article-title">অ্যাসিড</h1>
+        <div class="author" id="authorName">কলমে: দ্বান্দ্বিক</div>
+        
+        <div class="content-viewport" id="contentViewport">
+            <div class="content" id="article-content">
+                <p>বাঁ কানের পাশ দিয়ে সাঁই করে বেরিয়ে গেল। ততধিক বেগে বেরিয়ে গেল বাইক আরোহী দুজন।</p>
+                
+                <p>সুনয়না দূর থেকেই আঁচ করেছিল। কাছাকাছি হতেই বাইকের পেছনের আরোহীকে চিনতে অসুবিধা হয়নি। এতদিনের চেনা মুখ! কিন্ত তখন সে বাইকের এতটাই কাছে যে তার ইউটার্ন নেওয়ার কোনো সুযোগ নেই। দূর থেকে দেখতে পেয়েই রুমালটা মুখের কাছে ধরেছিল। তাই বাঁচোয়া। না হলে …! না হলে আর কি …! এই নিয়ে তো চার বার। আরও কতবার বাকি আছে, কে জানে! হ্যাঁ, তবে এই চার নম্বরটা দীর্ঘদিন পরে।</p>
+                
+                <p>নপুংসকগুলোর সাহসের বলিহারি! বাড়ির কাছেই, মেন রোডে ওঠার যে বাঁক, সেখানেই তারা ঘাপটি মেরে ছিল। ঘাপটিই বা বলি কী করে! একেবারে দিনদুপুরে!</p>
+                
+                <p>দ্রুতপদে বাড়ি ফিরে বাজারের ব্যাগটা টেবিলে রেখেই সুনয়না বাথরুমে ঢুকে পড়ে। আয়নায় গাল, কপাল, চোখের পাতা, গলা ভালো করে দেখল। না, এখনো অক্ষতই আছে। হাত ধুতে গিয়ে দেখল, বাম হাতের অনামিকায় একটা ক্ষত। জ্বালাটা এবার টের পেল। আঙুলের উপর দিয়েই তাহলে এ যাত্রা পার হল। আঙুলটা ট্যাপের ঠাণ্ডা জলের নীচে রাখল।</p>
+                
+                <p>বাথরুম থেকে বেরিয়ে ফোনটা হাতে নিল সুনয়না।</p>
+                
+                <div class="dialogue-text">-- কী করছ?</div>
+                <div class="dialogue-text">-- এই তো … তুমি?</div>
+                <div class="dialogue-text">-- কিছু না।</div>
+                <div class="dialogue-text">-- হাঁফাচ্ছ কেন! কী হয়েছে তোমার!</div>
+                <div class="dialogue-text">-- না, মানে আজকে আবার! … অনেকদিন পর। … জানোয়ারটা এসেছিল। রুমালটা ছিল বলে …</div>
+                
+                <p>সুনয়নার গলা ধরে আসে। ওপারের কন্ঠে উদ্বেগ --</p>
+                
+                <div class="dialogue-text">-- সুনয়না তুমি ঠিক আছো তো! কিছু হয়নি তো তোমার…! কৈ! …</div>
+                <div class="dialogue-text">-- না।</div>
+                
+                <p>সুনয়না ফুঁপিয়ে কেঁদে ওঠে। আর কথা বলতে পারে বায় না। কান্নার শব্দ মায়ের কানে যাওয়ার ভয়ে টিভিটা চালিয়ে দেয়। ভলিউম বাড়িয়ে দেয়。</p>
+                
+                <p>টিভির আওয়াজে ওপারের কন্ঠ চাপা পড়ে যায়। পর্দায় মুখ্যমন্ত্রী –</p>
+                
+                <blockquote>
+                    <p>‘এক মাস তো হয়ে গেল। … এক মাস এক দিন। … পুজোতে ফিরে আসুন। উৎসবে ফিরে আসুন। … যে নির্যাতিতা, তার পরিবারকে বিচার দিন। … এটা তো এখন আপনাদের হাতে।’</p>
+                </blockquote>
+                
+                <p>চ্যানেল পাল্টায় –</p>
+                
+                <blockquote>
+                    <p>‘মেয়েটির চরিত্রের দোষ …’</p>
+                </blockquote>
+                
+                <p>চ্যানেল পাল্টাতে থাকে –</p>
+                
+                <blockquote>
+                    <p>‘শরীর থাকলে যেমন জ্বর জ্বালা হয়, তেমনি একটু আধটু রেপ …!’</p>
+                    <p>‘বাচ্চা ছেলেরা একটু আধটু দুষ্টুমি …’</p>
+                    <p>‘আপনি রেপ বলবেন, না প্রেগনেন্ট , না লাভ এ্যাফেয়ারস …’</p>
+                </blockquote>
+                
+                <p>সোফার উপর ধপ করে বসে পড়ে সুনয়না। জলের তোড়ে চোখটা ঝাপসা হয়ে আসে।</p>
+            </div>
+        </div>
+
+        <div class="interaction-bar">
+            <button class="action-btn" id="likeBtn" onclick="toggleLike()">
+                <i class="fa-regular fa-thumbs-up" id="likeIcon"></i> <span>লাইক</span>
+            </button>
+            <button class="action-btn" id="dislikeBtn" onclick="toggleDislike()">
+                <i class="fa-regular fa-thumbs-down" id="dislikeIcon"></i> <span>ডিসলাইক</span>
+            </button>
+            
+            <div class="share-wrapper">
+                <button class="action-btn" onclick="toggleShareMenu()">
+                    <i class="fa-solid fa-share"></i> <span>শেয়ার</span>
+                </button>
+                <div class="share-dropdown" id="shareDropdown">
+                    <a href="javascript:void(0)" class="social-btn fb" onclick="shareSocial('fb')" title="Facebook"><i class="fab fa-facebook-f"></i></a>
+                    <a href="javascript:void(0)" class="social-btn tw" onclick="shareSocial('tw')" title="Twitter"><i class="fab fa-twitter"></i></a>
+                    <a href="javascript:void(0)" class="social-btn wa" onclick="shareSocial('wa')" title="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+                    <a href="javascript:void(0)" class="social-btn cp" onclick="copyLink()" title="Copy Link"><i class="fas fa-link"></i></a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        /* SECURITY: Anti-Copy Logic */
+        document.addEventListener('contextmenu', event => event.preventDefault());
+
+        /* =========================================
+           SCROLL PROGRESS BAR
+           ========================================= */
+        window.onscroll = function() {
+            if(document.body.classList.contains('book-mode-active')) return;
+            let winScroll = document.body.scrollTop || document.documentElement.scrollTop;
+            let height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+            document.getElementById("myBar").style.width = (winScroll / height) * 100 + "%";
+        };
+
+        /* =========================================
+           LIKE / DISLIKE / SHARE FUNCTIONALITY
+           ========================================= */
+        let isLiked = false; let isDisliked = false;
+        
+        function toggleLike() {
+            const btn = document.getElementById('likeBtn'); const icon = document.getElementById('likeIcon');
+            const disBtn = document.getElementById('dislikeBtn'); const disIcon = document.getElementById('dislikeIcon');
+            if (!isLiked) {
+                btn.classList.add('liked'); icon.classList.replace('fa-regular', 'fa-solid'); isLiked = true;
+                if(isDisliked) { disBtn.classList.remove('disliked'); disIcon.classList.replace('fa-solid', 'fa-regular'); isDisliked = false; }
+            } else { btn.classList.remove('liked'); icon.classList.replace('fa-solid', 'fa-regular'); isLiked = false; }
+        }
+
+        function toggleDislike() {
+            const btn = document.getElementById('dislikeBtn'); const icon = document.getElementById('dislikeIcon');
+            const likeBtn = document.getElementById('likeBtn'); const likeIcon = document.getElementById('likeIcon');
+            if (!isDisliked) {
+                btn.classList.add('disliked'); icon.classList.replace('fa-regular', 'fa-solid'); isDisliked = true;
+                if(isLiked) { likeBtn.classList.remove('liked'); likeIcon.classList.replace('fa-solid', 'fa-regular'); isLiked = false; }
+            } else { btn.classList.remove('disliked'); icon.classList.replace('fa-solid', 'fa-regular'); isDisliked = false; }
+        }
+
+        function toggleShareMenu() {
+            document.getElementById('shareDropdown').classList.toggle('show');
+        }
+
+        function shareSocial(platform) {
+            const url = encodeURIComponent(window.location.href);
+            const title = encodeURIComponent(document.getElementById('article-title').innerText);
+            let shareUrl = platform === 'fb' ? `https://www.facebook.com/sharer/sharer.php?u=${url}` :
+                           platform === 'tw' ? `https://twitter.com/intent/tweet?url=${url}&text=${title}` :
+                           `https://api.whatsapp.com/send?text=${title} - ${url}`;
+            window.open(shareUrl, 'Share', 'width=600,height=400');
+            toggleShareMenu();
+        }
+
+        function copyLink() {
+            navigator.clipboard.writeText(window.location.href).then(() => {
+                alert("লিংক কপি করা হয়েছে!");
+                toggleShareMenu();
+            });
+        }
+
+        /* =========================================
+           READER SETTINGS PANEL
+           ========================================= */
+        function toggleSettingsPanel() {
+            document.getElementById('settingsPanel').classList.toggle('show');
+        }
+
+        window.onclick = function(event) {
+            if (!event.target.closest('.reader-fab-container')) {
+                document.getElementById('settingsPanel').classList.remove('show');
+            }
+            if (!event.target.closest('.share-wrapper')) {
+                document.getElementById('shareDropdown').classList.remove('show');
+            }
+        }
+
+        function setTheme(themeName, btnElement) {
+            document.documentElement.setAttribute('data-theme', themeName);
+            document.querySelectorAll('.theme-btn').forEach(btn => btn.classList.remove('active'));
+            if(btnElement) btnElement.classList.add('active');
+            localStorage.setItem('reader_theme', themeName);
+        }
+
+        function setFontSize(size, btnElement) {
+            document.documentElement.style.setProperty('--base-font-size', size);
+            document.querySelectorAll('.font-btn').forEach(btn => btn.classList.remove('active'));
+            if(btnElement) btnElement.classList.add('active');
+            localStorage.setItem('reader_font_size', size);
+            
+            if(document.body.classList.contains('book-mode-active')) {
+                setTimeout(calculatePages, 300);
+            }
+        }
+
+        /* =========================================
+           BOOK MODE (Perfect Slide & Touch Swipe)
+           ========================================= */
+        let currentPage = 0;
+        let totalPages = 1;
+
+        function toggleBookMode() {
+            const isChecked = document.getElementById('bookModeToggle').checked;
+            const content = document.getElementById('article-content');
+            
+            if(isChecked) {
+                document.body.classList.add('book-mode-active');
+                window.scrollTo(0,0);
+                setTimeout(calculatePages, 100); 
+                localStorage.setItem('reader_mode', 'book');
+            } else {
+                document.body.classList.remove('book-mode-active');
+                content.style.transform = `translateX(0)`;
+                localStorage.setItem('reader_mode', 'scroll');
+            }
+        }
+
+        function calculatePages() {
+            const content = document.getElementById('article-content');
+            const viewport = document.getElementById('contentViewport');
+            
+            content.style.transition = 'none';
+            content.style.transform = `translateX(0px)`;
+            
+            setTimeout(() => {
+                const viewportWidth = viewport.clientWidth;
+                const gapStyle = window.getComputedStyle(content).columnGap;
+                let gap = parseFloat(gapStyle);
+                if (isNaN(gap)) gap = 0; 
+                
+                const totalScrollWidth = content.scrollWidth;
+                
+                totalPages = Math.round(totalScrollWidth / (viewportWidth + gap));
+                if(totalPages < 1) totalPages = 1;
+                if (currentPage >= totalPages) currentPage = totalPages - 1;
+                
+                content.style.transition = 'transform 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94)';
+                const slideAmount = currentPage * (viewportWidth + gap);
+                content.style.transform = `translateX(-${slideAmount}px)`;
+                
+                updatePageDisplay();
+            }, 50);
+        }
+
+        function turnPage(direction) {
+            if(direction === 1 && currentPage < totalPages - 1) {
+                currentPage++;
+            } else if (direction === -1 && currentPage > 0) {
+                currentPage--;
+            } else {
+                return; 
+            }
+            
+            const content = document.getElementById('article-content');
+            const viewportWidth = document.getElementById('contentViewport').clientWidth;
+            const gapStyle = window.getComputedStyle(content).columnGap;
+            let gap = parseFloat(gapStyle);
+            if (isNaN(gap)) gap = 0;
+            
+            const slideAmount = currentPage * (viewportWidth + gap);
+            content.style.transform = `translateX(-${slideAmount}px)`;
+            
+            updatePageDisplay();
+        }
+
+        function updatePageDisplay() {
+            document.getElementById('pageIndicator').innerText = `পাতা ${currentPage + 1} / ${totalPages}`;
+        }
+
+        window.addEventListener('resize', () => {
+            if(document.body.classList.contains('book-mode-active')) {
+                setTimeout(calculatePages, 200);
+            }
+        });
+
+        /* =========================================
+           TOUCH SWIPE LOGIC FOR BOOK MODE
+           ========================================= */
+        let touchStartX = 0;
+        let touchEndX = 0;
+        const viewport = document.getElementById('contentViewport');
+
+        viewport.addEventListener('touchstart', e => {
+            touchStartX = e.changedTouches[0].screenX;
+        }, {passive: true});
+
+        viewport.addEventListener('touchend', e => {
+            touchEndX = e.changedTouches[0].screenX;
+            handleSwipe();
+        }, {passive: true});
+
+        function handleSwipe() {
+            if(!document.body.classList.contains('book-mode-active')) return;
+            const swipeThreshold = 50; 
+            if (touchStartX - touchEndX > swipeThreshold) {
+                turnPage(1); // Swipe Left
+            }
+            if (touchEndX - touchStartX > swipeThreshold) {
+                turnPage(-1); // Swipe Right
+            }
+        }
+
+        /* =========================================
+           LOAD PREFERENCES ON STARTUP
+           ========================================= */
+        window.onload = () => {
+            const savedTheme = localStorage.getItem('reader_theme') || 'default';
+            setTheme(savedTheme);
+            document.querySelectorAll('.theme-btn').forEach(btn => {
+                if(btn.getAttribute('onclick').includes(savedTheme)) btn.classList.add('active');
+            });
+
+            const savedFont = localStorage.getItem('reader_font_size') || '1.25rem';
+            document.documentElement.style.setProperty('--base-font-size', savedFont);
+            document.querySelectorAll('.font-btn').forEach(btn => {
+                if(btn.getAttribute('onclick').includes(savedFont)) btn.classList.add('active');
+            });
+
+            const savedMode = localStorage.getItem('reader_mode');
+            if(savedMode === 'book') {
+                document.getElementById('bookModeToggle').checked = true;
+                toggleBookMode();
+            }
+        };
+    </script>
+</body>
+</html>
